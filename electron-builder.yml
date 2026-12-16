@@ -1,0 +1,48 @@
+appId: com.oci-cloudshell.desktop
+productName: OCI Cloudshell Desktop
+directories:
+  output: dist
+files:
+  - src/**/*
+  - config.json
+  - fonts.css
+  - layout.css
+  - custom.css
+  - package.json
+  - LICENSE
+  - assets/icon.png
+asar: true
+npmRebuild: false
+toolsets:
+  appimage: "1.0.3"
+mac:
+  category: public.app-category.developer-tools
+  icon: assets/icon.icns
+  identity: "-"
+  hardenedRuntime: true
+  entitlements: assets/entitlements.mac.plist
+  entitlementsInherit: assets/entitlements.mac.plist
+dmg:
+  artifactName: oci-cloudshell-desktop-${version}-arm64.${ext}
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: assets/icon.png
+  requestedExecutionLevel: asInvoker
+  artifactName: oci-cloudshell-desktop-${version}-windows-x64.${ext}
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+  icon: assets/icon.png
+  category: Development
+  syncDesktopName: true
+  artifactName: oci-cloudshell-desktop-${version}-linux-x64.${ext}
+publish: null
