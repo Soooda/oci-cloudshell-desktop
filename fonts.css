@@ -1,0 +1,8 @@
+/* Cloud Shell's xterm asks for:
+     SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace
+   Redefining the first family makes xterm (canvas or WebGL renderer) draw with
+   Hack Nerd Font Mono. Injected into every Oracle frame by the preload. */
+@font-face { font-family: "SFMono-Regular"; font-weight: 500; font-style: normal; src: local("HackNFM-Regular"), local("HackNerdFontMono-Regular"), local("Hack Nerd Font Mono Regular"), local("Hack Nerd Font Mono"); }
+@font-face { font-family: "SFMono-Regular"; font-weight: 700; font-style: normal; src: local("HackNFM-Bold"), local("HackNerdFontMono-Bold"), local("Hack Nerd Font Mono Bold"); }
+@font-face { font-family: "SFMono-Regular"; font-weight: 500; font-style: italic; src: local("HackNFM-Italic"), local("HackNerdFontMono-Italic"), local("Hack Nerd Font Mono Italic"); }
+@font-face { font-family: "SFMono-Regular"; font-weight: 700; font-style: italic; src: local("HackNFM-BoldItalic"), local("HackNerdFontMono-BoldItalic"), local("Hack Nerd Font Mono Bold Italic"); }

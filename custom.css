@@ -1,0 +1,9 @@
+/* Layout tweaks, injected into every Oracle frame (top page + iframes).
+   Find selectors with View > Toggle Developer Tools, then press Cmd/Ctrl+R to apply.
+   Oracle can change its markup at any time; keep rules few and specific.
+
+   Examples (selectors are placeholders, NOT verified):
+
+   .oci-console-header-selector { display: none !important; }
+   .cloud-shell-drawer-selector { top: 0 !important; height: 100vh !important; }
+*/

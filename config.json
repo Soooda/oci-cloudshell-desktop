@@ -1,0 +1,11 @@
+{
+  "region": "",
+  "allowedHostSuffixes": [
+    "oracle.com",
+    "oraclecloud.com"
+  ],
+  "fontFamily": "SFMono-Regular",
+  "autoClick": [],
+  "autoClickTimeoutMs": 60000,
+  "defaultZoomLevel": 1.5
+}

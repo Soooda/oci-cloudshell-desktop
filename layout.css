@@ -1,0 +1,41 @@
+/* Built-in "Terminal Only" layout (View > Terminal Only, Cmd/Ctrl+Shift+Enter).
+   Selectors from layout-dump.json (Dec 2026). If Oracle changes its markup,
+   re-run View > Dump Layout Info and update these. Personal tweaks go in custom.css. */
+
+/* Top console frame: the open Cloud Shell drawer covers the whole window
+   (console header, content and footer). Closing Cloud Shell reveals the console. */
+html[data-oci-app-terminal-only] #oci-plugin-bottom-pane-container.container-shown {
+  position: fixed !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  z-index: 2147483647 !important;
+}
+html[data-oci-app-terminal-only] #oci-plugin-bottom-pane-container.container-shown #sandbox-cloudshell-container {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+
+/* Cloud Shell frame: hide Cloud Shell's own title bar and toolbar (Actions,
+   Network, Menu) and let the terminal fill the frame. visibility (not display)
+   keeps Cloud Shell's layout code undisturbed; hidden elements neither paint
+   nor take clicks. Dialogs render in portals outside #cloudshell-wrapper, so
+   prompts like "reconnect" still show above the terminal. */
+html[data-oci-app-terminal-only] #cloudshell-wrapper * {
+  visibility: hidden !important;
+}
+html[data-oci-app-terminal-only] #embedded-terminal,
+html[data-oci-app-terminal-only] #embedded-terminal * {
+  visibility: visible !important;
+}
+html[data-oci-app-terminal-only] #embedded-terminal {
+  position: fixed !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 1 !important;
+  background-color: var(--oci-app-term-bg, #000) !important;
+}
