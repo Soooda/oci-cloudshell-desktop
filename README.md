@@ -33,12 +33,12 @@ brew install --cask Soooda/tap/oci-cloudshell-desktop
 ```
 
 The Apple Silicon DMG is also available from the
-[v0.2.0 release](https://github.com/Soooda/homebrew-tap/releases/tag/v0.2.0).
+[v0.2.1 release](https://github.com/Soooda/oci-cloudshell-desktop/releases/tag/v0.2.1).
 
 ### Windows
 
 Download and run
-[`oci-cloudshell-desktop-0.2.0-windows-x64.exe`](https://github.com/Soooda/homebrew-tap/releases/download/v0.2.0/oci-cloudshell-desktop-0.2.0-windows-x64.exe).
+[`oci-cloudshell-desktop-0.2.1-windows-x64.exe`](https://github.com/Soooda/oci-cloudshell-desktop/releases/download/v0.2.1/oci-cloudshell-desktop-0.2.1-windows-x64.exe).
 The NSIS installer is per-user and does not require administrator privileges.
 
 This build is unsigned, so Windows SmartScreen may warn on first launch.
@@ -46,12 +46,12 @@ This build is unsigned, so Windows SmartScreen may warn on first launch.
 ### Linux
 
 Download
-[`oci-cloudshell-desktop-0.2.0-linux-x64.AppImage`](https://github.com/Soooda/homebrew-tap/releases/download/v0.2.0/oci-cloudshell-desktop-0.2.0-linux-x64.AppImage),
+[`oci-cloudshell-desktop-0.2.1-linux-x64.AppImage`](https://github.com/Soooda/oci-cloudshell-desktop/releases/download/v0.2.1/oci-cloudshell-desktop-0.2.1-linux-x64.AppImage),
 then run:
 
 ```sh
-chmod +x oci-cloudshell-desktop-0.2.0-linux-x64.AppImage
-./oci-cloudshell-desktop-0.2.0-linux-x64.AppImage
+chmod +x oci-cloudshell-desktop-0.2.1-linux-x64.AppImage
+./oci-cloudshell-desktop-0.2.1-linux-x64.AppImage
 ```
 
 Ubuntu 22.04 and 24.04 are the documented smoke-test targets. The app refuses to
@@ -60,7 +60,7 @@ namespaces or a distribution-supported sandbox configuration.
 
 ### Checksums
 
-Download [`SHA256SUMS`](https://github.com/Soooda/homebrew-tap/releases/download/v0.2.0/SHA256SUMS)
+Download [`SHA256SUMS`](https://github.com/Soooda/oci-cloudshell-desktop/releases/download/v0.2.1/SHA256SUMS)
 from the same release and verify the downloaded artifact before installing it.
 
 ## Development

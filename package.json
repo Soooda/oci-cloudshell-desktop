@@ -2,7 +2,7 @@
   "name": "oci-cloudshell-desktop",
   "productName": "OCI Cloudshell Desktop",
   "desktopName": "oci-cloudshell-desktop",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Unofficial Electron desktop wrapper for OCI Cloud Shell with a Nerd Font and terminal-first layout",
   "author": "OCI Cloudshell Desktop contributors",

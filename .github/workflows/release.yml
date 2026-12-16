@@ -1,0 +1,108 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: mac
+            os: macos-latest
+            artifact: dist/oci-cloudshell-desktop-*-arm64.dmg
+          - platform: win
+            os: windows-latest
+            artifact: dist/oci-cloudshell-desktop-*-windows-x64.exe
+          - platform: linux
+            os: ubuntu-22.04
+            artifact: dist/oci-cloudshell-desktop-*-linux-x64.AppImage
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run dist:${{ matrix.platform }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.platform }}
+          path: ${{ matrix.artifact }}
+          if-no-files-found: error
+
+  release:
+    name: Create draft release
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Prepare checksums and draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          version="$(node -p "require('./package.json').version")"
+          tag="v${version}"
+
+          if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Release $tag already exists" >&2
+            exit 1
+          fi
+
+          rm -rf release
+          mkdir release
+          find artifacts -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.AppImage' \) \
+            -exec cp {} release/ \;
+
+          expected=(
+            "oci-cloudshell-desktop-${version}-arm64.dmg"
+            "oci-cloudshell-desktop-${version}-windows-x64.exe"
+            "oci-cloudshell-desktop-${version}-linux-x64.AppImage"
+          )
+          for file in "${expected[@]}"; do
+            test -f "release/$file"
+          done
+
+          count="$(find release -maxdepth 1 -type f | wc -l)"
+          test "$count" -eq 3
+
+          (
+            cd release
+            sha256sum "${expected[@]}" > SHA256SUMS
+          )
+
+          gh release create "$tag" release/* \
+            --repo "$REPO" \
+            --target "$GITHUB_SHA" \
+            --title "OCI Cloudshell Desktop $version" \
+            --generate-notes \
+            --draft
